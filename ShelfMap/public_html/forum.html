@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forum | ShelfMap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+<h2>ShelfMap</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="browse.html">Browse</a>
+<a href="stores.html">Stores</a>
+<a href="forum.html">Forum</a>
+</nav>
+</header>
+
+<div class="forum-container">
+
+<h2 id="welcome"></h2>
+
+<input id="post" placeholder="Write something...">
+<button onclick="addPost()">Post</button>
+
+<div id="posts"></div>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("currentUser"));
+
+if(!user){
+    window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText = "Welcome, " + user.username;
+
+function addPost(){
+    let text = document.getElementById("post").value.trim();
+    if(!text) return;
+
+    let div = document.createElement("div");
+    div.className = "forum-post";
+    div.innerHTML = `
+        <b>${user.username}</b>
+        <p>${text}</p>
+    `;
+
+    document.getElementById("posts").prepend(div);
+
+    document.getElementById("post").value = "";
+}
+</script>
